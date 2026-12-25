@@ -1,0 +1,36 @@
+[package]
+name = "gring-core"
+description = "GRing's ring link and signal reduction, called from Kotlin through UniFFI"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+name = "gring_core"
+crate-type = ["lib", "cdylib"]
+
+# Only the protocol, the link and the store of open_oura. Its `oura-analysis` crate is ported
+# from Oura's own software, so GRing must not use it (see CLAUDE.md).
+[dependencies]
+oura-protocol = { git = "https://github.com/Th0rgal/open_oura", rev = "ef5d6c3ac1b22e320a096dcfe4480fc10907ef6f" }
+oura-link = { git = "https://github.com/Th0rgal/open_oura", rev = "ef5d6c3ac1b22e320a096dcfe4480fc10907ef6f", default-features = false }
+oura-store = { git = "https://github.com/Th0rgal/open_oura", rev = "ef5d6c3ac1b22e320a096dcfe4480fc10907ef6f" }
+uniffi = { version = "0.28", features = ["cli", "tokio"] }
+tokio = { version = "1", features = ["sync", "rt", "rt-multi-thread", "macros", "time"] }
+async-trait = "0.1"
+thiserror = "1"
+serde_json = "1"
+rusqlite = "0.31"
+
+# Tests of what takes minutes run on a clock that jumps.
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "uniffi-bindgen.rs"
+
+[profile.release]
+lto = true
+strip = true

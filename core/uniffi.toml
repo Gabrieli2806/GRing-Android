@@ -1,0 +1,4 @@
+[bindings.kotlin]
+package_name = "com.gabrieli2806.gring.core"
+cdylib_name = "gring_core"
+android_cleaner = true

@@ -1,0 +1,39 @@
+# Gradle and Kotlin
+.gradle/
+.kotlin/
+build/
+local.properties
+
+# IDE
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+# Kotlin/Gradle IDE output
+bin/
+
+# Claude Code worktrees and local settings
+.claude/
+
+# Packages
+dist/
+*.apk
+*.aab
+
+# Signing and secrets: never in the repo
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+signing.properties
+.env
+
+# The Rust core: built by core/build-android.sh
+core/target/
+app/src/main/jniLibs/
+app/src/main/generated/
+
+# Ring keys
+*.key
