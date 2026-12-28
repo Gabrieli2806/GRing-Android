@@ -37,7 +37,7 @@ import com.gabrieli2806.gring.ui.theme.halo
 
 /** Looks for rings nearby, whatever their kind, and hands the chosen one to its page. */
 @Composable
-fun FindRingScreen(vm: AppViewModel, onChosen: () -> Unit, onBack: () -> Unit) {
+fun FindRingScreen(vm: AppViewModel, onChosen: (RingKind) -> Unit, onBack: () -> Unit) {
     val c = halo
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
@@ -63,12 +63,12 @@ fun FindRingScreen(vm: AppViewModel, onChosen: () -> Unit, onBack: () -> Unit) {
         else Panel(Modifier.animateContentSize(), PaddingValues(20.dp, 8.dp)) {
             found.forEachIndexed { i, f ->
                 if (i > 0) Rule()
-                Row(Modifier.fillMaxWidth().press(label = f.name) { vm.adopt(f); onChosen() }.padding(vertical = 13.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+                Row(Modifier.fillMaxWidth().press(label = f.name) { vm.adopt(f); onChosen(f.kind) }.padding(vertical = 13.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
                     Glyph(Icons.Ring, c.accent)
                     Column(Modifier.weight(1f)) {
                         T(f.name, style = Type.strong, maxLines = 1)
                         val near = stringResource(when { f.strength == null -> R.string.find_known; f.strength > -60 -> R.string.find_close; f.strength > -80 -> R.string.find_near; else -> R.string.find_far })
-                        T(if (f.kind == RingKind.QRING) "${f.kind.label} · $near" else near, style = Type.small, color = c.muted)
+                        T("${f.kind.label} · $near", style = Type.small, color = c.muted)
                     }
                     Glyph(Icons.Next, c.muted, 18.dp)
                 }

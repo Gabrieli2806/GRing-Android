@@ -19,7 +19,7 @@ object Icons {
             fill?.let { addPath(PathParser().parsePathString(it).toNodes(), fill = SolidColor(Color.White)) }
         }.build()
 
-    val Today = icon("today", "M14.8 5A7.6 7.6 0 1 0 19 9.2", fill = "M18 3.6A2.3 2.3 0 1 1 17.99 3.6Z")
+    val Today = icon("today", "M4 11.2L12 4.5L20 11.2", "M6 9.8V19H18V9.8", "M10 19V14.2H14V19")
     val Sleep = icon("sleep", "M19.5 14.2A8 8 0 0 1 9.8 4.5A8 8 0 1 0 19.5 14.2Z")
     val Heart = icon("heart", "M12 19.5C6 15.4 3.5 12.3 3.5 9A4.4 4.4 0 0 1 12 7.2A4.4 4.4 0 0 1 20.5 9C20.5 12.3 18 15.4 12 19.5Z")
     val Activity = icon("activity", "M5.5 18.5V13M12 18.5V5.5M18.5 18.5V9.5")
@@ -36,5 +36,14 @@ object Icons {
     val Minus = icon("minus", "M5 12H19")
     val Trash = icon("trash", "M5 7.5H19M9.5 7V5H14.5V7M7 7.5L8 19.5H16L17 7.5")
     val Palette = icon("palette", "M12 4A8 8 0 1 0 12 20C13.6 20 13.8 18.8 13.2 17.8C12.4 16.4 13.2 15 14.8 15H17C18.8 15 20 13.8 20 12A8 8 0 0 0 12 4ZM8.2 11.5V11.4M11 8V7.9M15 8.6V8.5")
+    val Sync = icon("sync", "M19 8.6A7.6 7.6 0 0 0 5.2 9.2M5 15.4A7.6 7.6 0 0 0 18.8 14.8M19.4 4.6V8.8H15.2M4.6 19.4V15.2H8.8")
+    val Touch = icon("touch", "M9.5 13.6V6.2A1.6 1.6 0 0 1 12.7 6.2V11L17 12A2 2 0 0 1 18.5 14.3L17.8 18A2.4 2.4 0 0 1 15.4 20H12.6A3 3 0 0 1 10.2 18.8L6.8 14.4A1.4 1.4 0 0 1 9 12.7", "M7 8.2A4.4 4.4 0 1 1 15.4 7.8")
+    val Camera = icon("camera", "M4 8.5H7.6L9 6H15L16.4 8.5H20V18.5H4Z", "M12 10.2A3.1 3.1 0 1 1 11.99 10.2Z")
+    val Scroll = icon("scroll", "M7 4H17V20H7Z", "M9.8 10L12 7.8L14.2 10M9.8 14L12 16.2L14.2 14")
+    val Mouse = icon("mouse", "M12 4A5 5 0 0 1 17 9V15A5 5 0 0 1 7 15V9A5 5 0 0 1 12 4Z", "M12 7.4V10.2")
+    val Computer = icon("computer", "M4 5.5H20V15.5H4Z", "M9 19.5H15M12 15.5V19.5")
+    val Share = icon("share", "M8.6 10.8L15.4 7.2M8.6 13.2L15.4 16.8", "M6.4 9.6A2.4 2.4 0 1 1 6.39 9.6ZM17.6 3.8A2.4 2.4 0 1 1 17.59 3.8ZM17.6 15.4A2.4 2.4 0 1 1 17.59 15.4Z")
+    val Widget = icon("widget", "M4.5 4.5H19.5V12H4.5ZM4.5 15.5H10V19.5H4.5ZM14 15.5H19.5V19.5H14Z")
+    val Light = icon("light", "M9.2 16.6A6 6 0 1 1 14.8 16.6V18.2H9.2ZM10.2 20.6H13.8")
     val Open = icon("open", "M8 16L16.5 7.5M9.5 7.5H16.5V14.5")
 }

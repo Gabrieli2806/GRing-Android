@@ -128,19 +128,27 @@ fun ProblemPanel(r: RingState, vm: AppViewModel) {
 }
 
 @Composable
-fun RingScreen(r: RingState, all: List<RingState>, vm: AppViewModel, onFind: () -> Unit, onTouch: () -> Unit, onBack: () -> Unit) {
+fun RingScreen(r: RingState, all: List<RingState>, vm: AppViewModel, setup: Boolean, onSetup: () -> Unit, onFind: () -> Unit, onTouch: () -> Unit, onBack: () -> Unit) {
     // The one in use, and any other that is set up.
     val mine = all.filter { it.known || it.kind == r.kind }
     val ask = rememberRingAction()
+    // Only somebody with an Oura Ring needs to hear about keys.
+    val keys = r.kind == RingKind.OURA && !r.known && (setup || mine.size > 1)
     var resetting by rememberSaveable { mutableStateOf(false) }
     var forgetting by rememberSaveable { mutableStateOf(false) }
     Box(Modifier.fillMaxSize()) {
-        Page(if (mine.size > 1 || r.kind != RingKind.OURA) r.name else stringResource(R.string.ring_title), ringStatus(r), onBack, second = {
+        Page(if (r.known || keys) r.name else stringResource(R.string.ring_connect), if (r.known || keys || r.op != null) ringStatus(r) else stringResource(R.string.ring_connect_d), onBack, second = {
             when {
                 r.wasReset -> PairPanel(r, vm, ask)
                 r.known -> Connected(r, vm, ask, onTouch, { resetting = true }, { forgetting = true })
-                r.kind == RingKind.OURA -> FirstTime(r, vm, ask)
-                else -> Panel(Modifier.enter(2)) { Heading(stringResource(R.string.find_help)); T(stringResource(R.string.find_help_d), Modifier.padding(top = 6.dp), color = halo.muted) }
+                keys -> FirstTime(r, vm, ask)
+                else -> {
+                    DoorGroup(stringResource(R.string.which_ring), 3, listOf(
+                        { DoorRow(Icons.Ring, stringResource(R.string.which_qring), stringResource(R.string.which_qring_d), halo.accent, onClick = onFind) },
+                        { DoorRow(Icons.Ring, RingKind.OURA.label, stringResource(R.string.which_oura_d), halo.accent) { vm.useRing(RingKind.OURA); onSetup() } },
+                    ))
+                    Panel(Modifier.enter(4)) { Heading(stringResource(R.string.find_help)); T(stringResource(R.string.find_help_d), Modifier.padding(top = 6.dp), color = halo.muted) }
+                }
             }
         }) {
             if (mine.size > 1) Segments(mine.map { it.name }, mine.indexOfFirst { it.kind == r.kind }, Modifier.enter(0), halo.surface) { i -> if (mine[i].kind != r.kind) vm.useRing(mine[i].kind) }
@@ -154,7 +162,7 @@ fun RingScreen(r: RingState, all: List<RingState>, vm: AppViewModel, onFind: () 
                 if (r.known && !r.wasReset) MainButton(stringResource(R.string.sync_now), Modifier.enter(2)) { ask { vm.sync() } }
                 ProblemPanel(r, vm)
                 if (r.problem == null) LastFailure(r, Modifier.padding(horizontal = 6.dp))
-                if (r.known) { if (!r.wasReset) SoftButton(stringResource(R.string.find_another), onClick = onFind) } else MainButton(stringResource(R.string.find_mine), Modifier.enter(2), onClick = onFind)
+                if (r.known) { if (!r.wasReset) SoftButton(stringResource(R.string.find_another), onClick = onFind) } else if (!keys) MainButton(stringResource(R.string.find_mine), Modifier.enter(2), onClick = onFind)
             }
         }
         ResetSheet(resetting, r, { resetting = false }) { ask { vm.reset(r.serial.orEmpty()) } }
@@ -248,6 +256,10 @@ private fun ColumnScope.Connected(r: RingState, vm: AppViewModel, ask: (() -> Un
         T(stringResource(R.string.key_detail), Modifier.padding(top = 5.dp, bottom = 14.dp))
         MainButton(stringResource(R.string.key_save)) { save.launch(name) }
     }
+    DoorGroup(stringResource(R.string.ring_use), 2, buildList<@Composable () -> Unit> {
+        if (Feature.TOUCH in r.features) add { DoorRow(Icons.Touch, stringResource(R.string.touch_title), touchStatus(r), c.activity, onClick = onTouch) }
+        if (Feature.FIND in r.features) add { DoorRow(Icons.Light, stringResource(R.string.f_find), stringResource(R.string.f_find_d), c.activity) { if (r.op == null) ask { vm.findRing() } } }
+    })
     Panel(Modifier.enter(3), PaddingValues(20.dp, 14.dp)) {
         Heading(stringResource(R.string.measures))
         T(stringResource(if (r.measuring.isEmpty()) R.string.measures_unknown else R.string.measures_detail), Modifier.padding(top = 2.dp, bottom = 6.dp), Type.small, c.muted)
@@ -276,8 +288,6 @@ private fun ColumnScope.Connected(r: RingState, vm: AppViewModel, ask: (() -> Un
             Column(Modifier.weight(1f)) { T(stringResource(title), color = if (danger) c.danger else c.ink); T(stringResource(detail), style = Type.small, color = c.muted) }
             Glyph(Icons.Next, c.muted, 18.dp)
         }
-        if (Feature.TOUCH in r.features) { row(R.string.touch_title, R.string.touch_detail, onClick = onTouch); Rule() }
-        if (Feature.FIND in r.features) { row(R.string.f_find, R.string.f_find_d) { if (r.op == null) ask { vm.findRing() } }; Rule() }
         if (keyed) { row(R.string.key_save, R.string.key_save_detail) { save.launch(name) }; Rule(); row(R.string.forget_key, R.string.forget_short, onClick = onForget) }
         else row(R.string.forget_ring, R.string.forget_short, onClick = onForget)
         if (r.verified && r.serial != null) { Rule(); row(R.string.reset, R.string.reset_short, true, onReset) }

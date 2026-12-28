@@ -67,12 +67,11 @@
     <string name="active_minutes">Minutos activos</string>
     <string name="active_goal">Meta diaria: %1$d</string>
     <string name="trends">Tendencias</string>
-    <string name="trends_detail">Semanas y meses</string>
+    <string name="trends_detail">Cómo van tus semanas y meses</string>
     <string name="sleep_time">Tiempo dormido</string>
     <string name="average">Media</string>
     <string name="days_7">7 días</string>
     <string name="days_30">30 días</string>
-    <string name="ring_title">Tu anillo</string>
     <string name="ring_none">Aún sin conectar</string>
     <string name="health_title">Health Connect</string>
     <string name="health_detail">Google Health, Samsung Health y otras apps</string>
@@ -158,7 +157,7 @@
     <string name="stop">Detener</string>
     <string name="workout_walk">Ejercicio</string>
     <string name="workout_estimated">Detectado solo. La distancia es estimada.</string>
-    <string name="menu_detail">Tu anillo, tus datos y tus preferencias</string>
+    <string name="menu_detail">Tu anillo, tus datos y la aplicación</string>
     <string name="ring_connect">Conectar tu anillo</string>
     <string name="ring_was_reset">Borrado. Emparéjalo para volver a usarlo.</string>
     <string name="sync_now">Sincronizar ahora</string>
@@ -243,7 +242,6 @@
     <string name="p_storage_d">Revisa que el teléfono tenga espacio libre. El anillo todavía tiene lo que falta.</string>
     <string name="p_other">Algo salió mal</string>
     <string name="p_other_d">Inténtalo otra vez. Si se repite, cuéntanos en Discord.</string>
-    <string name="health_off">Sin conectar</string>
     <string name="health_missing">Health Connect no está listo</string>
     <string name="health_missing_detail">Instálalo o actualízalo para compartir tus datos con otras apps.</string>
     <string name="health_install">Instalar o actualizar</string>
@@ -482,4 +480,23 @@
     <string name="touch_book_d">Pasa la página de un libro</string>
     <string name="touch_how">Desliza el dedo por la parte de fuera del anillo, o tócalo. El anillo guarda lo que elijas y funciona aunque GRing esté cerrada. Lo que hace cada toque depende del firmware del anillo.</string>
     <string name="touch_battery">Gasta más batería. A los cinco minutos sin un dedo descansa: toca dos veces para despertarlo.</string>
+    <string name="menu_no_ring">Conecta un anillo</string>
+    <string name="menu_no_ring_d">Oura, Colmi y muchas otras marcas</string>
+    <string name="menu_battery">Batería: %1$d %%</string>
+    <string name="menu_rings">Tus anillos</string>
+    <string name="menu_use">Toca para usar este</string>
+    <string name="menu_add_d">GRing busca los que están cerca</string>
+    <string name="menu_control">Usa tu anillo como mando</string>
+    <string name="menu_health">Tu salud</string>
+    <string name="menu_pressure">Presión arterial</string>
+    <string name="menu_share">Lleva tus datos a otras apps</string>
+    <string name="menu_health_connect">Envía tus datos a Google Health, Samsung Health y otras</string>
+    <string name="menu_app">La aplicación</string>
+    <string name="ring_connect_d">Tarda un minuto y no pide cuenta</string>
+    <string name="ring_use">Usar el anillo</string>
+    <string name="which_ring">¿Qué anillo tienes?</string>
+    <string name="which_qring">Colmi y otros anillos de QRing</string>
+    <string name="which_qring_d">R02, R06, R08, R10… Sin clave ni cuenta</string>
+    <string name="which_oura_d">Necesita la clave del anillo. GRing te explica cómo</string>
+    <string name="units">Unidades y meta</string>
 </resources>

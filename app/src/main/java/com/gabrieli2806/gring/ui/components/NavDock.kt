@@ -1,15 +1,11 @@
 package com.gabrieli2806.gring.ui.components
 
 import androidx.annotation.StringRes
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -63,34 +59,30 @@ private fun Modifier.tab(on: Boolean, name: String, onClick: () -> Unit): Modifi
     return selectable(on, remember { MutableInteractionSource() }, null, role = Role.Tab) { tick(true); onClick() }.semantics { contentDescription = name }
 }
 
-/** Floating dock for phones: the chosen tab opens to show its name while a pill glides under it. */
+/** Floating dock for phones. Every tab keeps its name in sight, and a pill glides to the chosen one. */
 @Composable
 fun NavDock(selected: Tab, modifier: Modifier = Modifier, onSelect: (Tab) -> Unit) {
     val c = halo
-    val shape = RoundedCornerShape(34.dp)
+    val shape = RoundedCornerShape(32.dp)
     BoxWithConstraints(
         modifier.widthIn(max = 460.dp).fillMaxWidth().shadow(if (c.dark) 18.dp else 10.dp, shape).clip(shape).background(c.raised)
-            .border(1.dp, c.ink.copy(alpha = .07f), shape).padding(6.dp).height(56.dp),
+            .border(1.dp, c.ink.copy(alpha = .07f), shape).padding(6.dp).height(58.dp),
     ) {
-        val n = Tab.entries.size
-        val open = 2.15f
-        val unit = maxWidth / (n - 1 + open)
+        val unit = maxWidth / Tab.entries.size
         val x by animateDpAsState(unit * selected.ordinal, glide(), label = "dock")
-        Box(Modifier.offset(x).width(unit * open).fillMaxHeight().clip(RoundedCornerShape(28.dp)).background(c.accent))
-        Row(Modifier.fillMaxSize().selectableGroup()) {
-            for (tab in Tab.entries) {
-                val on = tab == selected
-                val name = stringResource(tab.label)
-                val w by animateDpAsState(if (on) unit * open else unit, glide(), label = "tab")
-                val tint by animateColorAsState(if (on) c.onAccent else c.ink, tween(220), label = "tint")
-                Row(Modifier.width(w).fillMaxHeight().tab(on, name) { onSelect(tab) }, Arrangement.Center, Alignment.CenterVertically) {
-                    TabIcon(tab, on, tint)
-                    AnimatedVisibility(on, enter = fadeIn(tween(260, 90)) + slideInHorizontally(tween(320, easing = HaloEase)) { -it / 3 }, exit = fadeOut(tween(60))) {
-                        T(name, Modifier.padding(start = 7.dp).clearAndSetSemantics {}, Type.tab, tint, maxLines = 1)
-                    }
-                }
-            }
-        }
+        Box(Modifier.offset { androidx.compose.ui.unit.IntOffset(x.roundToPx(), 0) }.width(unit).fillMaxHeight().clip(RoundedCornerShape(26.dp)).background(c.accent))
+        Row(Modifier.fillMaxSize().selectableGroup()) { for (tab in Tab.entries) TabCell(tab, tab == selected, Modifier.weight(1f).fillMaxHeight()) { onSelect(tab) } }
+    }
+}
+
+@Composable
+private fun TabCell(tab: Tab, on: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val c = halo
+    val name = stringResource(tab.label)
+    val tint by animateColorAsState(if (on) c.onAccent else c.ink, tween(220), label = "tint")
+    Column(modifier.tab(on, name, onClick), Arrangement.Center, Alignment.CenterHorizontally) {
+        TabIcon(tab, on, tint)
+        T(name, Modifier.padding(top = 3.dp).clearAndSetSemantics {}, Type.tab.copy(fontSize = Type.small.fontSize * .88f), tint, maxLines = 1)
     }
 }
 
@@ -103,15 +95,7 @@ fun NavRail(selected: Tab, modifier: Modifier = Modifier, itemHeight: Dp = 66.dp
     Box(modifier.width(80.dp).clip(shape).background(c.raised).border(1.dp, c.ink.copy(alpha = .07f), shape).padding(6.dp).height(itemHeight * Tab.entries.size)) {
         Box(Modifier.offset(y = y).fillMaxWidth().height(itemHeight).clip(RoundedCornerShape(24.dp)).background(c.accent))
         Column(Modifier.selectableGroup()) {
-            for (tab in Tab.entries) {
-                val on = tab == selected
-                val name = stringResource(tab.label)
-                val tint by animateColorAsState(if (on) c.onAccent else c.ink, tween(220), label = "tint")
-                Column(Modifier.fillMaxWidth().height(itemHeight).tab(on, name) { onSelect(tab) }, Arrangement.Center, Alignment.CenterHorizontally) {
-                    TabIcon(tab, on, tint)
-                    T(name, Modifier.padding(top = 4.dp).clearAndSetSemantics {}, Type.tab.copy(fontSize = Type.small.fontSize * .92f), tint, maxLines = 1)
-                }
-            }
+            for (tab in Tab.entries) TabCell(tab, tab == selected, Modifier.fillMaxWidth().height(itemHeight)) { onSelect(tab) }
         }
     }
 }

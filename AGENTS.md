@@ -7,7 +7,7 @@ GRing is an Android app (Kotlin, Jetpack Compose) that uses smart rings without 
 | Ring | Driver | Tried on |
 |---|---|---|
 | Oura Ring | `OuraRing` | A real Ring 5: sync, live pulse, Health Connect. Not yet: pairing from zero, reset |
-| QRing family (Colmi R02 to R12 and other brands) | `QRingDevice` | A simulated ring only |
+| QRing family (Colmi R02 to R12 and other brands) | `QRingDevice` | A real R08, firmware 3.10.39: found, added, synced. Not reported one by one yet: each measurement, the touch modes, photos with a shake |
 
 Keep this table true: write what was tried and on which ring, not what should work.
 
@@ -49,7 +49,7 @@ BleLink + LinkProfile → driver (a RingDevice) → its RingStore → Signals �
 
 - `RingDevice` has what every ring shares: one operation at a time, retries, the log, and `RingState`.
 - `Rings` keeps one ring of each kind and hands the app the one in use.
-- `RingState.features` says what that ring can do, and the pages show only that. For anything new, add a `Feature` instead of asking which ring it is.
+- `RingState.features` says what that ring can do, and the menu and the pages show only that. For anything new, add a `Feature` instead of asking which ring it is.
 - Every store ends in `Signals`. Set `counted = true` if the ring counts steps by itself.
 
 ## Add a ring
@@ -82,6 +82,8 @@ First find out which case it is. Look at the Bluetooth services it announces wit
 
 - Match the code around you: short names, little ceremony, and comments that say why.
 - The design is GRing's own, "Halo". Use `ui/components`; do not add Material or another UI library. Think twice before any new dependency.
+- The menu is for anybody with any ring: a row says what it does in plain words, in the group where one would look for it (`DoorGroup`, `DoorRow`). What only one kind of ring needs, such as Oura's key, appears after the person says that they have it.
+- A sync that nobody asked for keeps quiet: no notice for the usual one, which ends in seconds.
 - Every text is in English and Spanish: `res/values` and `res/values-es`. Outside the screens (widget, notifications) go through `Language.wrap`.
 - Pages must work on a phone, a tablet and a foldable. `Page` takes two groups of content and places them.
 - To test table and book modes in an emulator: `adb shell settings put global display_features 'hinge-[884,0,885,2208]-half-opened'`.

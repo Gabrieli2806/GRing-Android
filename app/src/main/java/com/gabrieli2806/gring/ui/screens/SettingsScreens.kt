@@ -157,7 +157,8 @@ fun SettingsScreen(snap: Snapshot, s: AppSettings, vm: AppViewModel, onWidget: (
     var hue by rememberSaveable { mutableFloatStateOf(210f) }
     LaunchedEffect(Unit) { if (custom) { val hsv = FloatArray(3); android.graphics.Color.colorToHSV(Accents.argb(context, s.accent), hsv); hue = hsv[0] } }
     Page(stringResource(R.string.settings), stringResource(R.string.settings_detail), onBack, second = {
-        Panel(Modifier.enter(3), PaddingValues(20.dp, 10.dp)) {
+        Panel(Modifier.enter(3), PaddingValues(20.dp, 14.dp)) {
+            Heading(stringResource(R.string.units))
             ToggleRow(stringResource(R.string.use_fahrenheit), s.fahrenheit) { v -> edit { setFahrenheit(v) } }; Rule()
             ToggleRow(stringResource(R.string.use_miles), s.miles) { v -> edit { setMiles(v) } }; Rule()
             ToggleRow(stringResource(R.string.haptics), s.haptics, detail = stringResource(R.string.haptics_detail)) { v -> edit { setHaptics(v) } }; Rule()

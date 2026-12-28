@@ -2,7 +2,7 @@
 
 An Android app for smart rings that does not need the maker's app, an account or a subscription. It works with the Oura Ring and with the rings of the QRing app: Colmi R02 to R12 and the many brands that sell the same ones. Its design is its own: your day drawn as a ring.
 
-**State: 0.8.0, an early version. It syncs with a real Oura Ring 5; pairing one from zero and reset have not been tried yet. The QRing side is new and has been tried only with a simulated ring.**
+**State: 0.9.0, an early version. It syncs with a real Oura Ring 5 and with a real R08 (QRing). Pairing an Oura Ring from zero and resetting it have not been tried yet.**
 
 Created by Gabrieli2806 · [g2806.net/apps](https://g2806.net/apps) · [Discord](https://discord.gg/s5w2HEGvdX)
 

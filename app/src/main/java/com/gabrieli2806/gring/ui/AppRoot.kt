@@ -18,6 +18,7 @@ import androidx.window.layout.FoldingFeature
 import com.gabrieli2806.gring.AppViewModel
 import com.gabrieli2806.gring.settings.AppSettings
 import com.gabrieli2806.gring.settings.SettingsRepository
+import com.gabrieli2806.gring.shared.RingKind
 import com.gabrieli2806.gring.shared.Snapshot
 import com.gabrieli2806.gring.ui.components.*
 import com.gabrieli2806.gring.ui.screens.*
@@ -48,8 +49,12 @@ fun AppRoot(vm: AppViewModel, snap: Snapshot, settings: AppSettings, fold: Foldi
     val notice by vm.notice.collectAsStateWithLifecycle()
     var tab by rememberSaveable { mutableStateOf(Tab.TODAY) }
     var sub by rememberSaveable { mutableStateOf<Sub?>(null) }
+    /** The widget's page opens from the menu and from Settings, and goes back to where it came from. */
+    var fromSettings by rememberSaveable { mutableStateOf(false) }
+    /** The person said that theirs is an Oura Ring, which is set up in its own way. */
+    var setup by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(page) { if (page != null) { sub = page; onPage() } }
-    BackHandler(sub != null || tab != Tab.TODAY) { if (sub == Sub.WIDGET) sub = Sub.SETTINGS else if (sub == Sub.FIND) sub = Sub.RING else if (sub != null) sub = null else tab = Tab.TODAY }
+    BackHandler(sub != null || tab != Tab.TODAY) { if (sub == Sub.WIDGET && fromSettings) sub = Sub.SETTINGS else if (sub == Sub.FIND) sub = Sub.RING else if (sub != null) sub = null else tab = Tab.TODAY }
 
     BoxWithConstraints(Modifier.fillMaxSize().background(halo.bg)) {
         val density = LocalDensity.current
@@ -68,7 +73,7 @@ fun AppRoot(vm: AppViewModel, snap: Snapshot, settings: AppSettings, fold: Foldi
                 else -> PageLayout.Single
             }
         }
-        CompositionLocalProvider(LocalPageLayout provides layout, LocalDockSpace provides if (rail) 0.dp else 84.dp) {
+        CompositionLocalProvider(LocalPageLayout provides layout, LocalDockSpace provides if (rail) 0.dp else 86.dp) {
             AnimatedContent(
                 Place(tab, sub), Modifier.fillMaxSize().padding(start = railSpace),
                 transitionSpec = {
@@ -92,20 +97,20 @@ fun AppRoot(vm: AppViewModel, snap: Snapshot, settings: AppSettings, fold: Foldi
                         Tab.SLEEP -> SleepScreen(snap, settings, ring) { sub = Sub.RING }
                         Tab.HEART -> HeartScreen(snap, settings, ring, vm, onPressure = { sub = Sub.PRESSURE })
                         Tab.ACTIVITY -> ActivityScreen(snap, settings)
-                        Tab.MENU -> MenuScreen(snap, settings, ring, link, pc, vm, onOpen = { sub = it })
+                        Tab.MENU -> MenuScreen(snap, settings, ring, rings, link, pc, vm, onOpen = { fromSettings = false; setup = false; sub = it })
                     }
                     Sub.TRENDS -> TrendsScreen(snap, settings, back)
                     Sub.PRESSURE -> PressureScreen(snap, settings, ring, vm, back)
                     Sub.HEALTH -> HealthScreen(snap, settings, link, vm, back)
-                    Sub.RING -> RingScreen(ring, rings, vm, onFind = { sub = Sub.FIND }, onTouch = { sub = Sub.TOUCH }, back)
-                    Sub.FIND -> FindRingScreen(vm, onChosen = { sub = Sub.RING }) { sub = Sub.RING }
+                    Sub.RING -> RingScreen(ring, rings, vm, setup, onSetup = { setup = true }, onFind = { sub = Sub.FIND }, onTouch = { sub = Sub.TOUCH }, back)
+                    Sub.FIND -> FindRingScreen(vm, onChosen = { setup = it == RingKind.OURA; sub = Sub.RING }) { sub = Sub.RING }
                     Sub.TOUCH -> TouchScreen(ring, vm, onRing = { sub = Sub.RING }, back)
-                    Sub.SETTINGS -> SettingsScreen(snap, settings, vm, { sub = Sub.WIDGET }, back)
+                    Sub.SETTINGS -> SettingsScreen(snap, settings, vm, { fromSettings = true; sub = Sub.WIDGET }, back)
                     Sub.PC -> PcScreen(ring, pc, vm, onRing = { sub = Sub.RING }, back)
                     Sub.AIR -> AirScreen(ring, vm, onRing = { sub = Sub.RING }, back)
                     Sub.SHUTTER -> ShutterScreen(ring, vm, onRing = { sub = Sub.RING }, back)
                     Sub.SCROLL -> ScrollScreen(ring, vm, onRing = { sub = Sub.RING }, back)
-                    Sub.WIDGET -> WidgetScreen(snap, settings, ring, vm) { sub = Sub.SETTINGS }
+                    Sub.WIDGET -> WidgetScreen(snap, settings, ring, vm) { sub = if (fromSettings) Sub.SETTINGS else null }
                 }
             }
         }

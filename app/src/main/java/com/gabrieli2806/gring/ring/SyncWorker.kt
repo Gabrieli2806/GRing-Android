@@ -40,8 +40,10 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
     override suspend fun doWork(): Result {
         val app = applicationContext as GRingApp
         if (!app.ring.state.value.known) return Result.success()
-        // Android may refuse this from the background. The sync still has ten minutes and keeps every batch.
-        if (BleLink.missing(app).isEmpty()) runCatching { setForeground(getForegroundInfo()) }
+        // A notice only for what the person asked for or may take long. The usual one ends in seconds, and Android gives
+        // it ten minutes without a notice. It may also refuse one from the background; every batch is kept all the same.
+        val away = System.currentTimeMillis() / 1000 - app.ring.state.value.lastSync
+        if ((inputData.getBoolean(MANUAL, false) || away > 86_400) && BleLink.missing(app).isEmpty()) runCatching { setForeground(getForegroundInfo()) }
         if (app.ring.sync(if (inputData.getBoolean(MANUAL, false)) 3 else 2)) { app.afterSync(); return Result.success() }
         // Only the periodic one. While the other waited for its next try, "Sync now" would do nothing.
         return if (inputData.getBoolean(PERIODIC, false) && worthRetrying(app.ring.state.value.problem, runAttemptCount)) Result.retry() else Result.failure()

@@ -67,12 +67,11 @@
     <string name="active_minutes">Active minutes</string>
     <string name="active_goal">Daily goal: %1$d</string>
     <string name="trends">Trends</string>
-    <string name="trends_detail">Weeks and months</string>
+    <string name="trends_detail">How your weeks and months go</string>
     <string name="sleep_time">Time asleep</string>
     <string name="average">Average</string>
     <string name="days_7">7 days</string>
     <string name="days_30">30 days</string>
-    <string name="ring_title">Your ring</string>
     <string name="ring_none">Not connected yet</string>
     <string name="health_title">Health Connect</string>
     <string name="health_detail">Google Health, Samsung Health and other apps</string>
@@ -158,7 +157,7 @@
     <string name="stop">Stop</string>
     <string name="workout_walk">Exercise</string>
     <string name="workout_estimated">Detected on its own. Distance is estimated.</string>
-    <string name="menu_detail">Your ring, data and preferences</string>
+    <string name="menu_detail">Your ring, your data and the app</string>
     <string name="ring_connect">Connect your ring</string>
     <string name="ring_was_reset">Erased. Pair it to use it again.</string>
     <string name="sync_now">Sync now</string>
@@ -243,7 +242,6 @@
     <string name="p_storage_d">Check that the phone has free space. The ring still has what is missing.</string>
     <string name="p_other">Something went wrong</string>
     <string name="p_other_d">Try again. If it keeps happening, tell us on Discord.</string>
-    <string name="health_off">Not connected</string>
     <string name="health_missing">Health Connect is not ready</string>
     <string name="health_missing_detail">Install or update it to share your data with other apps.</string>
     <string name="health_install">Install or update</string>
@@ -482,4 +480,23 @@
     <string name="touch_book_d">Turn the page of a book</string>
     <string name="touch_how">Slide your finger along the outside of the ring, or tap it. The ring keeps the choice and works even with GRing closed. What each touch does depends on the ring\'s firmware.</string>
     <string name="touch_battery">It uses more battery. After five minutes without a finger it rests: tap twice to wake it.</string>
+    <string name="menu_no_ring">Connect a ring</string>
+    <string name="menu_no_ring_d">Oura, Colmi and many other brands</string>
+    <string name="menu_battery">Battery: %1$d %%</string>
+    <string name="menu_rings">Your rings</string>
+    <string name="menu_use">Tap to use this one</string>
+    <string name="menu_add_d">GRing looks for the ones nearby</string>
+    <string name="menu_control">Use your ring as a control</string>
+    <string name="menu_health">Your health</string>
+    <string name="menu_pressure">Blood pressure</string>
+    <string name="menu_share">Take your data to other apps</string>
+    <string name="menu_health_connect">Send your data to Google Health, Samsung Health and others</string>
+    <string name="menu_app">The app</string>
+    <string name="ring_connect_d">It takes a minute, without an account</string>
+    <string name="ring_use">Use the ring</string>
+    <string name="which_ring">Which ring do you have?</string>
+    <string name="which_qring">Colmi and other QRing rings</string>
+    <string name="which_qring_d">R02, R06, R08, R10… No key and no account</string>
+    <string name="which_oura_d">It needs the ring\'s key. GRing explains how</string>
+    <string name="units">Units and goal</string>
 </resources>

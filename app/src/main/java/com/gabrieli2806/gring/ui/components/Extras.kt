@@ -16,7 +16,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -33,6 +36,27 @@ fun EmptyNote(title: String, detail: String, action: String, onClick: () -> Unit
     Heading(title)
     T(detail, Modifier.padding(top = 6.dp, bottom = 18.dp), color = halo.muted)
     MainButton(action, onClick = onClick)
+}
+
+/** A door to a page: what it is, what it does or how it is now, and a picture that says the same. */
+@Composable
+fun DoorRow(icon: ImageVector, title: String, detail: String, color: Color, alert: Boolean = false, onClick: () -> Unit) = Row(
+    Modifier.fillMaxWidth().press(label = title, onClick = onClick).heightIn(min = 68.dp).padding(vertical = 11.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
+) {
+    val c = halo
+    Box(Modifier.size(44.dp).clip(RoundedCornerShape(15.dp)).background(color.copy(alpha = if (c.dark) .2f else .15f)), Alignment.Center) { Glyph(icon, lerp(color, c.ink, if (c.dark) .35f else .1f), 23.dp) }
+    Column(Modifier.weight(1f)) { T(title, style = Type.strong); T(detail, style = Type.small, color = if (alert) c.danger else c.muted, maxLines = 2) }
+    Glyph(Icons.Next, c.muted, 18.dp)
+}
+
+/** Doors that belong together, under the name of what they have in common. Nothing at all when there are none. */
+@Composable
+fun DoorGroup(title: String, index: Int, doors: List<@Composable () -> Unit>) {
+    if (doors.isEmpty()) return
+    Column(Modifier.fillMaxWidth().enter(index), Arrangement.spacedBy(10.dp)) {
+        Heading(title, Modifier.padding(horizontal = 6.dp))
+        Panel(padding = PaddingValues(16.dp, 5.dp)) { doors.forEachIndexed { i, door -> if (i > 0) Box(Modifier.padding(start = 58.dp)) { Rule() }; door() } }
+    }
 }
 
 @Composable

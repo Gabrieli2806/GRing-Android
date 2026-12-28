@@ -1,6 +1,6 @@
 // Single source of truth for the app version.
-extra["appVersionCode"] = 11
-extra["appVersionName"] = "0.8.0"
+extra["appVersionCode"] = 12
+extra["appVersionName"] = "0.9.0"
 
 plugins {
     id("com.android.application") version "9.5.3" apply false
